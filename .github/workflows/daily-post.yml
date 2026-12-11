@@ -18,6 +18,16 @@ jobs:
         with:
           node-version: 20
 
+      - name: Check Meta credentials
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$IG_USER_ID" ] || [ -z "$IG_ACCESS_TOKEN" ]; then
+            echo "::error::Add IG_USER_ID and IG_ACCESS_TOKEN in repository Actions secrets before enabling posts."
+            exit 1
+          fi
+
       - name: Install ffmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
 
