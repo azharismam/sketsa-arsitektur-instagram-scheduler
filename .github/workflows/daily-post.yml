@@ -1,0 +1,50 @@
+name: Daily Instagram post
+
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Generate weekly content
+        env:
+          ASSET_BRANCH: ${{ github.ref_name }}
+        run: npm run generate
+
+      - name: Save generated assets
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add assets queue
+          git diff --cached --quiet || (git commit -m "Generate weekly Instagram content" && git push)
+
+      - name: Validate queued content
+        run: npm run validate
+
+      - name: Publish scheduled Instagram content
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          TIME_ZONE: Asia/Jakarta
+        run: npm run post
+
+      - name: Save posted queue state
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git diff --quiet && git diff --cached --quiet || (git add -A && git commit -m "Update Instagram post queue" && git push)

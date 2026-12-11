@@ -1,0 +1,12 @@
+{
+  "name": "sketsa-arsitektur-instagram-scheduler",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "post": "node src/post.js",
+    "validate": "node src/validate.js",
+    "generate": "node src/generate.js",
+    "test": "node --test"
+  }
+}

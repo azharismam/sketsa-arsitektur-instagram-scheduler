@@ -1,0 +1,6 @@
+{
+  "type": "feed",
+  "mediaUrl": "https://cdn.example.com/sketsa-arsitektur/sample.jpg",
+  "caption": "Contoh posting harian @sketsa.arsitektur.",
+  "scheduledDate": "2099-12-31"
+}
